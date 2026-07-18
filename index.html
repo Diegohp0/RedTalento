@@ -3,92 +3,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi página</title>
+    <title>Login Google prueba</title>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            margin-top: 50px;
-        }
+    <!-- Librería oficial de Google -->
+    <script src="https://accounts.google.com/gsi/client" async></script>
 
-        section {
-            display: none;
-        }
-
-        #inicio {
-            display: block;
-        }
-
-        button {
-            padding: 10px 20px;
-            margin: 10px;
-            cursor: pointer;
-        }
-
-        img {
-            max-width: 400px;
-        }
-    </style>
 </head>
 
 <body>
 
-    <!-- Sección 1 -->
-    <section id="inicio">
-        <h1>Página de inicio</h1>
-        <p>Bienvenido a mi página.</p>
+    <h1>Prueba de Login con Google</h1>
 
-        <button onclick="mostrarSeccion('google')">
-            Ir a Google
-        </button>
+    <!-- Botón de Google -->
+    <div id="g_id_onload"
+         data-client_id="250466092765-v0u4nf2okm4lmb65dr4b2ibkklcq305n.apps.googleusercontent.com"
+         data-callback="manejarLogin">
+    </div>
 
-        <button onclick="mostrarSeccion('imagen')">
-            Ver imagen
-        </button>
-    </section>
-
-
-    <!-- Sección 2 -->
-    <section id="google">
-        <h1>Sección de Google</h1>
-
-        <a href="https://www.google.com" target="_blank">
-            Abrir Google
-        </a>
-
-        <br><br>
-
-        <button onclick="mostrarSeccion('inicio')">
-            Volver al inicio
-        </button>
-    </section>
-
-
-    <!-- Sección 3 -->
-    <section id="imagen">
-        <h1>Sección de imagen</h1>
-
-        <img src="imagenes/imagen1.png" alt="Imagen">
-
-        <br><br>
-
-        <button onclick="mostrarSeccion('inicio')">
-            Volver al inicio
-        </button>
-    </section>
+    <div class="g_id_signin"></div>
 
 
     <script>
-        function mostrarSeccion(id) {
-            const secciones = document.querySelectorAll("section");
 
-            secciones.forEach(seccion => {
-                seccion.style.display = "none";
-            });
+        function manejarLogin(response) {
 
-            document.getElementById(id).style.display = "block";
+            console.log("Token recibido:");
+            console.log(response.credential);
+
+            const usuario = parseJwt(response.credential);
+
+            console.log("Datos del usuario:");
+            console.log(usuario);
+
+            console.log("Correo:");
+            console.log(usuario.email);
+
+            console.log("Nombre:");
+            console.log(usuario.name);
+
+            console.log("ID único de Google:");
+            console.log(usuario.sub);
         }
+
+
+        // Decodifica el token JWT recibido de Google
+        function parseJwt(token) {
+
+            const base64Url = token.split('.')[1];
+
+            const base64 = base64Url
+                .replace(/-/g, '+')
+                .replace(/_/g, '/');
+
+            const jsonPayload = decodeURIComponent(
+                atob(base64)
+                .split('')
+                .map(function(c) {
+                    return '%' +
+                    ('00' + c.charCodeAt(0).toString(16))
+                    .slice(-2);
+                })
+                .join('')
+            );
+
+            return JSON.parse(jsonPayload);
+        }
+
     </script>
 
 </body>

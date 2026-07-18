@@ -1,11 +1,95 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Mi página</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        section {
+            display: none;
+        }
+
+        #inicio {
+            display: block;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            cursor: pointer;
+        }
+
+        img {
+            max-width: 400px;
+        }
+    </style>
 </head>
+
 <body>
-    <h1>Hola Mundo</h1>
+
+    <!-- Sección 1 -->
+    <section id="inicio">
+        <h1>Página de inicio</h1>
+        <p>Bienvenido a mi página.</p>
+
+        <button onclick="mostrarSeccion('google')">
+            Ir a Google
+        </button>
+
+        <button onclick="mostrarSeccion('imagen')">
+            Ver imagen
+        </button>
+    </section>
+
+
+    <!-- Sección 2 -->
+    <section id="google">
+        <h1>Sección de Google</h1>
+
+        <a href="https://www.google.com" target="_blank">
+            Abrir Google
+        </a>
+
+        <br><br>
+
+        <button onclick="mostrarSeccion('inicio')">
+            Volver al inicio
+        </button>
+    </section>
+
+
+    <!-- Sección 3 -->
+    <section id="imagen">
+        <h1>Sección de imagen</h1>
+
+        <img src="TU_IMAGEN_AQUI" alt="Imagen">
+
+        <br><br>
+
+        <button onclick="mostrarSeccion('inicio')">
+            Volver al inicio
+        </button>
+    </section>
+
+
+    <script>
+        function mostrarSeccion(id) {
+            const secciones = document.querySelectorAll("section");
+
+            secciones.forEach(seccion => {
+                seccion.style.display = "none";
+            });
+
+            document.getElementById(id).style.display = "block";
+        }
+    </script>
+
 </body>
 </html>
